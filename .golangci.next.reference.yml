@@ -1919,8 +1919,8 @@ linters:
       # Enable analyzers by name.
       # (In addition to default:
       #   appends, asmdecl, assign, atomic, bools, buildtag, cgocall, composites, copylocks, defers, directive, errorsas,
-      #   framepointer, httpresponse, ifaceassert, inline, loopclosure, lostcancel, nilfunc, printf, shift, sigchanyzer, slog,
-      #   stdmethods, stringintconv, structtag, testinggoroutine, tests, timeformat, unmarshal, unreachable, unsafeptr,
+      #   framepointer, httpresponse, ifaceassert, inline, loopclosure, lostcancel, nilfunc, printf, scannererr, shift, sigchanyzer,
+      #   slog, sqlrowserr, stdmethods, stringintconv, structtag, testinggoroutine, tests, timeformat, unmarshal, unreachable, unsafeptr,
       #   unusedresult
       # ).
       # Run `GL_DEBUG=govet golangci-lint run --enable=govet` to see default, all available analyzers, and enabled analyzers.
@@ -1982,6 +1982,8 @@ linters:
         - printf
         # Check for comparing reflect.Value values with == or reflect.DeepEqual.
         - reflectvaluecompare
+        # Check for missing handling of bufio.Scanner errors after a scan loop.
+        - scannererr
         # Check for possible unintended shadowing of variables.
         - shadow
         # Check for shifts that equal or exceed the width of the integer.
@@ -1992,6 +1994,8 @@ linters:
         - slog
         # Check the argument type of sort.Slice.
         - sortslice
+        # Check for missing handling of sql.Rows errors after an iteration loop.
+        - sqlrowserr
         # Check signature of methods of well-known interfaces.
         - stdmethods
         # Report uses of too-new standard library symbols.
@@ -2058,11 +2062,13 @@ linters:
         - nilness
         - printf
         - reflectvaluecompare
+        - scannererr
         - shadow
         - shift
         - sigchanyzer
         - slog
         - sortslice
+        - sqlrowserr
         - stdmethods
         - stdversion
         - stringintconv
