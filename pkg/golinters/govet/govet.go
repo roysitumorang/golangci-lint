@@ -37,11 +37,13 @@ import (
 	_ "golang.org/x/tools/go/analysis/passes/pkgfact" // unused, internal analyzer
 	"golang.org/x/tools/go/analysis/passes/printf"
 	"golang.org/x/tools/go/analysis/passes/reflectvaluecompare"
+	"golang.org/x/tools/go/analysis/passes/scannererr"
 	"golang.org/x/tools/go/analysis/passes/shadow"
 	"golang.org/x/tools/go/analysis/passes/shift"
 	"golang.org/x/tools/go/analysis/passes/sigchanyzer"
 	"golang.org/x/tools/go/analysis/passes/slog"
 	"golang.org/x/tools/go/analysis/passes/sortslice"
+	"golang.org/x/tools/go/analysis/passes/sqlrowserr"
 	"golang.org/x/tools/go/analysis/passes/stdmethods"
 	"golang.org/x/tools/go/analysis/passes/stdversion"
 	"golang.org/x/tools/go/analysis/passes/stringintconv"
@@ -91,11 +93,13 @@ var (
 		nilness.Analyzer,
 		printf.Analyzer,
 		reflectvaluecompare.Analyzer,
+		scannererr.Analyzer,
 		shadow.Analyzer,
 		shift.Analyzer,
 		sigchanyzer.Analyzer,
 		slog.Analyzer,
 		sortslice.Analyzer,
+		sqlrowserr.Analyzer,
 		stdmethods.Analyzer,
 		stdversion.Analyzer,
 		stringintconv.Analyzer,
@@ -111,8 +115,8 @@ var (
 		waitgroup.Analyzer,
 	}
 
-	// https://github.com/golang/go/blob/go1.26.1/src/cmd/vet/main.go#L63-L99
-	// https://github.com/golang/go/blob/go1.26.1/src/cmd/fix/main.go#L47-L51
+	// https://github.com/golang/go/blob/go1.28rc1/src/internal/analysis/suite/vet/vet.go
+	// https://github.com/golang/go/blob/go1.28rc1/src/internal/analysis/suite/fix/fix.go
 	defaultAnalyzers = []*analysis.Analyzer{
 		appends.Analyzer,
 		asmdecl.Analyzer,
@@ -135,9 +139,11 @@ var (
 		lostcancel.Analyzer,
 		nilfunc.Analyzer,
 		printf.Analyzer,
+		scannererr.Analyzer,
 		shift.Analyzer,
 		sigchanyzer.Analyzer,
 		slog.Analyzer,
+		sqlrowserr.Analyzer,
 		stdmethods.Analyzer,
 		stdversion.Analyzer,
 		stringintconv.Analyzer,
