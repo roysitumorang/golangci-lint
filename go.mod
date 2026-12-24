@@ -239,3 +239,6 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
+
+// TODO: remove once a staticcheck release supports go1.28.
+replace honnef.co/go/tools => github.com/roysitumorang/go-tools v0.0.0-20261224060111-ce6a74631fc8
